@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://mahmoudabdelaziz1993.github.io/mahmoud-abdelaziz";
 const SITE_NAME = "Mahmoud Abdelaziz Portfolio";
 
 const ogImage = {

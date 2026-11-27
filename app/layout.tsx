@@ -1,6 +1,7 @@
 // app/layout.tsx 
 import { Metadata } from "next";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: 'Mahmoud Abdelaziz Slama',
   description:
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     title: 'Mahmoud Abdelaziz Slama',
     description:
       '5+ years building performant, user-loved web experiences. Clean code, pixel-perfect UI. Let’s build something great!',
-    url: 'https://mahmoudabdelaziz1993.github.io/mahmoud-abdelaziz',
+    url: SITE_URL,
     siteName: 'Mahmoud Abdelaziz Portfolio',
     images: [
       {
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   },
 
   // Optional extras
-  metadataBase: new URL('https://mahmoudabdelaziz1993.github.io/mahmoud-abdelaziz'),
+  metadataBase: new URL(SITE_URL),
 };
 export default function RootLayout({
   children,

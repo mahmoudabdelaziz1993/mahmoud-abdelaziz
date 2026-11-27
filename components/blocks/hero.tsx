@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 import { heroContent, Lang } from "@/data/heroContent";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/site";
 const HeroSection = ({ lang, className }: { lang: Lang, className?: string }) => {
     return (
         <section aria-label="hero" id="hero" className={cn("grid  place-items-center h-screen w-full", className)}>
@@ -55,7 +56,7 @@ const HeroSection = ({ lang, className }: { lang: Lang, className?: string }) =>
                 {/* figure */}
                 <div className="flex sm:w-sm w-1/2 aspect-3/5  mx-auto lg:mx-0 relative  sm:ring-0 order-first lg:order-last ">
                     <Image
-                        src={`${process.env.NODE_ENV === 'production' ? '/mahmoud-abdelaziz' : ''}${heroContent.figure.url}`}
+                        src={withBasePath(heroContent.figure.url)}
                         alt={heroContent.figure.alt[lang]}
                         fill
                         preload

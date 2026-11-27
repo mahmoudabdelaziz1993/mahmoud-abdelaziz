@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/site";
 import {
     HoverCard,
     HoverCardContent,
@@ -58,7 +59,7 @@ export default function Certifications({
                             </HoverCardTrigger>
                             <HoverCardContent>
                                 <Image
-                                    src={`${process.env.NODE_ENV === 'production' ? '/mahmoud-abdelaziz' : ''}${certification.image}`}
+                                    src={withBasePath(certification.image)}
                                     alt={certification.title}
                                     width={500}
                                     height={500}
