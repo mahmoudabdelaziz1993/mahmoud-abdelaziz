@@ -40,14 +40,10 @@ export const metadata: Metadata = {
     description:
       'Crafting fast, elegant web apps with React & Next.js. 5+ years experience. Portfolio live!',
     images: [`/images/og.png`], // or same as OG
-    creator: '@your-twitter-handle', // optional
   },
 
   // Optional extras
   metadataBase: new URL('https://mahmoudabdelaziz1993.github.io/mahmoud-abdelaziz'),
-  alternates: {
-    canonical: '/',
-  },
 };
 export default function RootLayout({
   children,

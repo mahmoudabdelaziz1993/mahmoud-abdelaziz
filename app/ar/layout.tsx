@@ -5,6 +5,9 @@ import { Beiruti as Cairo } from "next/font/google";
 import { Header } from "@/components/blocks/Header";
 import { DirectionProvider } from "@/components/ui/direction";
 import Script from "next/script";
+import { buildMetadata } from "@/lib/metadata";
+
+export const metadata = buildMetadata("ar");
 
 const cairo = Cairo({
     subsets: ["arabic"],

@@ -5,6 +5,9 @@ import { Fira_Sans as Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/blocks/Header";
 import { DirectionProvider } from "@/components/ui/direction";
 import Script from "next/script";
+import { buildMetadata } from "@/lib/metadata";
+
+export const metadata = buildMetadata("en");
 
 const geist = Geist({
     subsets: ["latin"],
