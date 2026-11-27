@@ -1,5 +1,4 @@
 // app/en/layout.tsx
-import "./../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Fira_Sans as Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/blocks/Header";

@@ -1,5 +1,4 @@
 // app/ar/layout.tsx
-import "./../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Beiruti as Cairo } from "next/font/google";
 import { Header } from "@/components/blocks/Header";
