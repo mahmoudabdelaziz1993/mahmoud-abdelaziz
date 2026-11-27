@@ -9,7 +9,7 @@ const nextConfig = {
   assetPrefix: BASE_PATH ? `${BASE_PATH}/` : '',
   trailingSlash: true,
   turbopack: {
-    root: process.cwd(),
+    root: import.meta.dirname,
   },
   images: {
     unoptimized: true,
