@@ -1,7 +1,5 @@
 import LanguageSwitcher from "../language-switcher";
 import { ButtonGroup } from "../ui/button-group";
-import { NavBarContent } from "@/data/navbarContent";
-// import Link from "next/link";
 import { DarkModeSwitch } from "../layout/dark-light-switch";
 
 export const Footer = ({ lang }: { lang: "ar" | "en" }) => {
