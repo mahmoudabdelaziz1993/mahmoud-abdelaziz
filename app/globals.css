@@ -158,10 +158,6 @@
 
 
 /* Apply smooth transitions to theme-related properties */
-* {
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
 @layer base {
   * {
     /* Smooth theme transitions */
