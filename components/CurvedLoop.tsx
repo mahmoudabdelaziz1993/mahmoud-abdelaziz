@@ -26,7 +26,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const measureRef = useRef<SVGTextElement | null>(null);
   const textPathRef = useRef<SVGTextPathElement | null>(null);
   const [spacing, setSpacing] = useState(0);
-  const [offset, setOffset] = useState(0);
   const uid = useId();
   const pathId = `wave-${uid}`;
 
@@ -74,7 +73,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
         if (newOffset <= -spacing) newOffset += spacing;
         if (newOffset > 0) newOffset -= spacing;
         textPathRef.current.setAttribute('startOffset', newOffset + 'px');
-        setOffset(newOffset);
       }
       frame = requestAnimationFrame(step);
     };
@@ -100,7 +98,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     if (newOffset <= -spacing) newOffset += spacing;
     if (newOffset > 0) newOffset -= spacing;
     textPathRef.current.setAttribute('startOffset', newOffset + 'px');
-    setOffset(newOffset);
   };
 
   const endDrag = () => {
@@ -130,7 +127,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
         </defs>
         {ready && (
           <text className={`fill-current ${className ?? ''}`}>
-            <textPath ref={textPathRef} href={`#${pathId}`} startOffset={offset + 'px'}>
+            <textPath ref={textPathRef} href={`#${pathId}`}>
               {totalText}
             </textPath>
           </text>
