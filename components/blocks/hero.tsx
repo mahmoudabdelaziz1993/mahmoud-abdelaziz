@@ -39,7 +39,7 @@ const HeroSection = ({ lang, className }: { lang: Lang, className?: string }) =>
                             <ButtonGroup>
                                 <Button
                                     variant={'secondary'}
-                                    aria-labelledby={heroContent.callButton.label[lang]}
+                                    aria-label={heroContent.callButton.label[lang]}
                                     asChild
                                 >
                                     <Link href={heroContent.callButton.link}>
