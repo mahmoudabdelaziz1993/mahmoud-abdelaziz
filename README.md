@@ -65,8 +65,9 @@ For production build:
 
 ```
 pnpm build
-pnpm start
 ```
+
+This is a static export, so the generated `out/` directory can be hosted on any static file server (for example, `npx serve out`) or deployed to GitHub Pages.
 
 ### Deployment
 
