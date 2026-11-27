@@ -43,7 +43,7 @@ export default function ArLayout({
                     enableSystem
                     disableTransitionOnChange
                 >
-                    <DirectionProvider dir="ltr">
+                    <DirectionProvider dir="rtl">
 
                         {/* Header - RTL aligned */}
 

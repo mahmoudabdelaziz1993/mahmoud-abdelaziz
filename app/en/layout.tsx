@@ -54,7 +54,7 @@ export default function EnLayout({
                     enableSystem
                     disableTransitionOnChange
                 >
-                    <DirectionProvider dir="rtl">
+                    <DirectionProvider dir="ltr">
 
 
                         {/* Main content */}
