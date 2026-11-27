@@ -52,7 +52,7 @@ export default function Certifications({
                     <div className="lg:w-1/3">
                         <HoverCard>
                             <HoverCardTrigger asChild>
-                                <Link href={certification.link} target="_blank" className="mb-4 text-2xl font-semibold tracking-tighter">
+                                <Link href={certification.link} target="_blank" rel="noopener noreferrer" className="mb-4 text-2xl font-semibold tracking-tighter">
                                     {certification.title}
                                 </Link>
                             </HoverCardTrigger>
