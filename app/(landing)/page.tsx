@@ -12,7 +12,7 @@ export default function Home() {
     }, [router]);
 
     return (
-        <main className="grid min-h-screen place-items-center px-4 text-center">
+        <main className="grid min-h-dvh place-items-center px-4 text-center">
             <p>
                 Redirecting to the English version…{" "}
                 <Link href="/en" className="underline">

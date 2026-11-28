@@ -7,8 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-default);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-default, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -59,7 +60,8 @@
   --secondary: oklch(0.8687 0.0043 56.3660);
   --secondary-foreground: oklch(0.4461 0.0263 256.8018);
   --muted: oklch(0.9232 0.0026 48.7171);
-  --muted-foreground: oklch(0.5510 0.0234 264.3637);
+  /* ~4.8:1 on the light background — small copy stays legible (WCAG AA). */
+  --muted-foreground: oklch(0.5000 0.0234 264.3637);
   --accent: oklch(0.9376 0.0260 321.9388);
   --accent-foreground: oklch(0.3729 0.0306 259.7328);
   --destructive: oklch(0.6368 0.2078 25.3313);
@@ -80,9 +82,6 @@
   --sidebar-accent-foreground: oklch(0.3729 0.0306 259.7328);
   --sidebar-border: oklch(0.8687 0.0043 56.3660);
   --sidebar-ring: oklch(0.5854 0.2041 277.1173);
-  --font-sans: Plus Jakarta Sans, sans-serif;
-  --font-serif: Lora, serif;
-  --font-mono: Roboto Mono, monospace;
   --radius: 0.5rem;
   --shadow-x: 2px;
   --shadow-y: 2px;
@@ -135,9 +134,6 @@
   --sidebar-accent-foreground: oklch(0.8717 0.0093 258.3382);
   --sidebar-border: oklch(0.3359 0.0077 59.4197);
   --sidebar-ring: oklch(0.6801 0.1583 276.9349);
-  --font-sans: Plus Jakarta Sans, sans-serif;
-  --font-serif: Lora, serif;
-  --font-mono: Roboto Mono, monospace;
   --radius: 0.5rem;
   --shadow-x: 2px;
   --shadow-y: 2px;
@@ -165,7 +161,41 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem; /* keep anchors clear of the fixed header */
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  /* Headings balance instead of leaving a single orphan word. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Long-form copy avoids ragged last lines. */
+  p {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Arabic script must not be negatively tracked: tight letter-spacing
+   * visually breaks the connected letterforms. Arabic also needs a little
+   * more leading so diacritics and descenders breathe.
+   */
+  html[dir="rtl"] body {
+    line-height: 1.75;
+  }
+
+  html[dir="rtl"] :is(h1, h2, h3, h4) {
+    letter-spacing: normal;
+    line-height: 1.35;
   }
 }

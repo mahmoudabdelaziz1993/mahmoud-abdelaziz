@@ -1,21 +1,21 @@
 // app/en/layout.tsx
 import { ThemeProvider } from "@/components/theme-provider";
-import { Fira_Sans as Geist, Geist_Mono } from "next/font/google";
+import { Fira_Sans } from "next/font/google";
 import { DirectionProvider } from "@/components/ui/direction";
 import Script from "next/script";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata("en");
 
-const geist = Geist({
+const firaSans = Fira_Sans({
     subsets: ["latin"],
-    weight: ["400", "700"],
+    // Load every weight the UI actually uses so the browser never has to
+    // synthesise medium/semibold/black (which looks muddy at small sizes).
+    weight: ["400", "500", "600", "700", "900"],
+    style: ["normal"],
+    display: "swap",
     variable: "--font-default",
-});
-
-const geistMono = Geist_Mono({
-    subsets: ["latin"],
-    variable: "--font-geist-mono",
+    fallback: ["system-ui", "sans-serif"],
 });
 
 export default function EnLayout({
@@ -43,7 +43,7 @@ export default function EnLayout({
                     }}
                 />
             </head>
-            <body className={`${geist.variable} ${geistMono.variable} antialiased`}>
+            <body className={`${firaSans.variable} antialiased`}>
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="system"
@@ -54,7 +54,7 @@ export default function EnLayout({
 
 
                         {/* Main content */}
-                        <main className="grid container w-full lg:mx-auto max-w-5xl px-4">
+                        <main className="grid container w-full max-w-5xl px-4 pb-20 lg:mx-auto">
                             {children}
                         </main>
                     </DirectionProvider>

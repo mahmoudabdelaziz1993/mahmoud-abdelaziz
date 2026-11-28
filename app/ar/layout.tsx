@@ -1,16 +1,23 @@
 // app/ar/layout.tsx
 import { ThemeProvider } from "@/components/theme-provider";
-import { Beiruti as Cairo } from "next/font/google";
+import { Beiruti } from "next/font/google";
 import { DirectionProvider } from "@/components/ui/direction";
 import Script from "next/script";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata("ar");
 
-const cairo = Cairo({
-    subsets: ["arabic"],
-    weight: ["400", "700"],
+const beiruti = Beiruti({
+    // `latin` keeps the English skill names and brand words from falling
+    // back to a different typeface inside the Arabic page.
+    subsets: ["arabic", "latin"],
+    // Beiruti is a variable font — one file covers 200–900, so every
+    // font-weight utility renders a true weight instead of a synthesised one.
+    weight: "variable",
+    style: ["normal"],
+    display: "swap",
     variable: "--font-default",
+    fallback: ["system-ui", "sans-serif"],
 });
 
 export default function ArLayout({
@@ -37,7 +44,7 @@ export default function ArLayout({
     `,
                     }} />
             </head>
-            <body className={`${cairo.variable} antialiased`}>
+            <body className={`${beiruti.variable} antialiased`}>
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="system"
@@ -51,7 +58,7 @@ export default function ArLayout({
 
 
                         {/* Main content */}
-                        <main className="grid container w-full lg:mx-auto max-w-5xl px-4">
+                        <main className="grid container w-full max-w-5xl px-4 pb-20 lg:mx-auto">
 
                             {children}
                         </main>

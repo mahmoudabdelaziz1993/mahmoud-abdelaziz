@@ -116,7 +116,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     >
       <svg
         // Changed: Removed aspect-100/12, increased height via viewBox
-        className="select-none w-full h-auto overflow-visible block text-[120px] sm:text-[80px] font-black uppercase"
+        className="select-none w-full h-auto overflow-visible block text-[120px] font-black uppercase tracking-tight sm:text-[96px] lg:text-[80px]"
         viewBox={`0 0 1440 ${viewBoxHeight}`}
       >
         <text ref={measureRef} xmlSpace="preserve" className="opacity-0 pointer-events-none">

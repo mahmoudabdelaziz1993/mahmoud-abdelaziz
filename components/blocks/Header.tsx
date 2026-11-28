@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export const Header = ({ lang }: { lang: "ar" | "en" }) => {
     return (
-        <header className="fixed inset-x-0 top-0 z-50 border-b bg-background/80 backdrop-blur-sm">
+        <header className="fixed inset-x-0 top-0 z-50 border-b bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
             <div className="container flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:py-3 lg:mx-auto">
                 {/* Logo lockup */}
                 <div className="min-w-0 flex-1">
@@ -41,10 +41,10 @@ export const Header = ({ lang }: { lang: "ar" | "en" }) => {
                             </svg>
                         </span>
                         <span className="grid min-w-0">
-                            <span className="truncate text-sm font-semibold leading-tight tracking-tight">
+                            <span className="truncate text-sm font-semibold leading-tight tracking-tight rtl:tracking-normal">
                                 {NavBarContent.Logo.title[lang]}
                             </span>
-                            <span className="truncate text-[11px] font-normal leading-tight tracking-wide text-muted-foreground">
+                            <span className="truncate text-xs font-normal leading-tight tracking-wide text-muted-foreground rtl:tracking-normal">
                                 {NavBarContent.Logo.subTitle[lang]}
                             </span>
                         </span>

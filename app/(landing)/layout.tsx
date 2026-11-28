@@ -5,7 +5,7 @@ export default function LandingLayout({
 }) {
     return (
         <html lang="en" dir="ltr" suppressHydrationWarning>
-            <body>{children}</body>
+            <body className="antialiased">{children}</body>
         </html>
     );
 }

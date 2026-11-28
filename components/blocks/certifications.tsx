@@ -46,13 +46,13 @@ export default function Certifications({
                     key={index}
                     className="flex flex-col justify-between border-b-2 py-10 md:flex-row"
                 >
-                    <div className="max-w-lg text-xl font-semibold tracking-tighter lg:w-1/3 text-muted-foreground whitespace-nowrap">
+                    <div className="max-w-lg lg:w-1/3">
                         <Badge variant={'outline'}> {certification.date}</Badge>
                     </div>
                     <div className="lg:w-1/3">
                         <HoverCard>
                             <HoverCardTrigger asChild>
-                                <Link href={certification.link} target="_blank" rel="noopener noreferrer" className="mb-4 text-2xl font-semibold tracking-tighter">
+                                <Link href={certification.link} target="_blank" rel="noopener noreferrer" className="mb-4 inline-block text-balance text-xl font-semibold tracking-tight underline-offset-4 hover:underline sm:text-2xl rtl:tracking-normal">
                                     {certification.title}
                                 </Link>
                             </HoverCardTrigger>
@@ -67,7 +67,7 @@ export default function Certifications({
                         </HoverCard>
 
                     </div>
-                    <div className="text-sm font-semibold text-end lg:w-1/3">{certification.institution}</div>
+                    <div className="text-pretty text-start text-sm font-semibold lg:w-1/3 lg:text-end">{certification.institution}</div>
                 </li>
             ))}
         </ul>
