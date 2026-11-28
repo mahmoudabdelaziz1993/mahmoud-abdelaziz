@@ -16,7 +16,7 @@ export const Header = ({ lang }: { lang: "ar" | "en" }) => {
                         aria-label={NavBarContent.Logo.title[lang]}
                         className="group inline-flex max-w-full items-center gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-md border border-border/70 bg-foreground/[0.03] text-foreground transition-colors duration-200 group-hover:border-primary/60 group-hover:text-primary group-focus-visible:border-primary/60 group-focus-visible:text-primary sm:size-10">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-md  text-foreground  sm:size-10">
                             <svg
                                 aria-hidden="true"
                                 focusable="false"
