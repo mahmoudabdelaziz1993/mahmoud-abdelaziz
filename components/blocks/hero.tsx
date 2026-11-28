@@ -6,17 +6,18 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 import { heroContent, Lang } from "@/data/heroContent";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/site";
 const HeroSection = ({ lang, className }: { lang: Lang, className?: string }) => {
     return (
-        <section aria-label="hero" id="hero" className={cn("grid  place-items-center h-screen w-full", className)}>
+        <section aria-label="hero" id="hero" className={cn("grid min-h-dvh w-full place-items-center py-24 sm:py-28", className)}>
             {/* container */}
             <div className="container mx-auto sm:mx-0 flex flex-col  justify-center items-center gap-0 lg:flex-row  lg:gap-20 ">
                 {/* content  */}
                 <div className=" flex lg:w-1/2 flex-col items-center text-center  lg:max-w-3xl lg:items-start  lg:ltr:text-left lg:rtl:text-right ">
-                    <h1 className="sm:my-6 my-3  sm:text-5xl text-3xl  font-bold text-pretty ltr:tracking-tight  ">
+                    <h1 className="my-3 text-balance text-3xl font-bold leading-[1.15] sm:my-6 sm:text-4xl lg:text-5xl ltr:tracking-tight">
                         {heroContent.headline[lang]}
                     </h1>
-                    <p className="sm:mb-8  mb-4 text-sm text-muted-foreground">
+                    <p className="mb-4 max-w-prose text-pretty text-sm leading-relaxed text-muted-foreground sm:mb-8 sm:text-base">
                         {heroContent.paragraph[lang]}
                     </p>
                     <div className="">
@@ -39,7 +40,7 @@ const HeroSection = ({ lang, className }: { lang: Lang, className?: string }) =>
                             <ButtonGroup>
                                 <Button
                                     variant={'secondary'}
-                                    aria-labelledby={heroContent.callButton.label[lang]}
+                                    aria-label={heroContent.callButton.label[lang]}
                                     asChild
                                 >
                                     <Link href={heroContent.callButton.link}>
@@ -55,7 +56,7 @@ const HeroSection = ({ lang, className }: { lang: Lang, className?: string }) =>
                 {/* figure */}
                 <div className="flex sm:w-sm w-1/2 aspect-3/5  mx-auto lg:mx-0 relative  sm:ring-0 order-first lg:order-last ">
                     <Image
-                        src={`${process.env.NODE_ENV === 'production' ? '/mahmoud-abdelaziz' : ''}${heroContent.figure.url}`}
+                        src={withBasePath(heroContent.figure.url)}
                         alt={heroContent.figure.alt[lang]}
                         fill
                         preload

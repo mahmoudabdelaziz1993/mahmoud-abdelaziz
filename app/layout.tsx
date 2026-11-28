@@ -1,6 +1,7 @@
 // app/layout.tsx 
 import { Metadata } from "next";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: 'Mahmoud Abdelaziz Slama',
   description:
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     title: 'Mahmoud Abdelaziz Slama',
     description:
       '5+ years building performant, user-loved web experiences. Clean code, pixel-perfect UI. Let’s build something great!',
-    url: 'https://mahmoudabdelaziz1993.github.io/mahmoud-abdelaziz',
+    url: SITE_URL,
     siteName: 'Mahmoud Abdelaziz Portfolio',
     images: [
       {
@@ -40,14 +41,10 @@ export const metadata: Metadata = {
     description:
       'Crafting fast, elegant web apps with React & Next.js. 5+ years experience. Portfolio live!',
     images: [`/images/og.png`], // or same as OG
-    creator: '@your-twitter-handle', // optional
   },
 
   // Optional extras
-  metadataBase: new URL('https://mahmoudabdelaziz1993.github.io/mahmoud-abdelaziz'),
-  alternates: {
-    canonical: '/',
-  },
+  metadataBase: new URL(SITE_URL),
 };
 export default function RootLayout({
   children,

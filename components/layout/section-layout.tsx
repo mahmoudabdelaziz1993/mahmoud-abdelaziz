@@ -22,12 +22,12 @@ const SectionLayout = ({
     children?: React.ReactNode;
 }): React.ReactElement => {
     return (
-        <section id={sectionId} className={cn("py-20 min-h-screen flex flex-col", className)} >
+        <section id={sectionId} className={cn("flex min-h-dvh flex-col py-20", className)} >
             <div className="space-y-5 lg:space-y-10 flex-1 flex flex-col" >
                 <div className="flex w-full items-end justify-between ">
-                    <h1 className="text-5xl font-semibold tracking-tighter capitalize ">
+                    <h2 className="text-3xl font-semibold capitalize tracking-tight sm:text-4xl lg:text-5xl rtl:tracking-normal">
                         {sectionTitle}
-                    </h1>
+                    </h2>
                 </div>
                 {children}
             </div>
