@@ -4,7 +4,8 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import { Moon, Sun } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
 
 export const DarkModeSwitch = () => {
@@ -75,7 +76,7 @@ export const DarkModeSwitch = () => {
                                 rotate: 15
                             }}
                         >
-                            <Sun />
+                            <HugeiconsIcon icon={Sun03Icon} strokeWidth={2} />
                         </motion.div>
                     ) : (
                         <motion.div
@@ -102,7 +103,7 @@ export const DarkModeSwitch = () => {
                                 rotate: -15
                             }}
                         >
-                            <Moon />
+                            <HugeiconsIcon icon={Moon02Icon} strokeWidth={2} />
                         </motion.div>
                     )}
                 </AnimatePresence>
